@@ -77,5 +77,16 @@ export const GAMES: GameConfig[] = [
             { type: 'hide', selector: 'header.topbar, #toast' } // The sticky top bar would cover the top of the card
         ],
         cronExpression: '0 0 16 * * *' // 06:00 UTC: 10 pm US Pacific (midnight in summer); the game turns over at each player's local midnight
+    },
+    {
+        name: 'Matinee',
+        url: 'https://matineegame.com/?from=dailygamebot',
+        titlePrefix: 'Matinee',
+        screenshotSelector: 'section.yg', // Start screen: today's number and date, the six genres on the bill, no titles or years
+        startDate: '2026-11-21', // Matinee #1 was Nov 21, 2026
+        screenshotActions: [
+            { type: 'wait', duration: 1500 } // Let today's films load so the card shows the genres instead of "Loading today's films"
+        ],
+        cronExpression: '0 30 16 * * *' // 06:30 UTC: 10:30 pm US Pacific, half an hour after TimeTurtle; the day turns over at each player's local midnight
     }
 ];
